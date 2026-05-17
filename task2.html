@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Завдання 2 - Селектори jQuery (колір і шрифт)</title>
+    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+            // Елемент з id = meadow
+            $("#meadow").css("color", "red").css("font-size", "22px");
+
+            // Елемент з class = rainbow
+            $(".rainbow").css("color", "orange").css("font-size", "20px");
+
+            // Елемент з id = future всередині елемента з id = fut (колір відмінний від червоного)
+            $("#fut #future").css("color", "green").css("font-size", "24px");
+
+            // Елемент що має атрибут set
+            $("[set]").css("color", "purple").css("font-size", "20px");
+
+            // Елемент з атрибутом last = code
+            $("[last='code']").css("color", "blue").css("font-size", "22px");
+        });
+    </script>
+</head>
+<body>
+    <h2>Завдання 1 - Тема 2: Зміна кольору та розміру шрифту</h2>
+
+    <p id="meadow">Елемент з id = meadow (літера кодового слова)</p>
+    <p class="rainbow">Елемент з class = rainbow (літера кодового слова)</p>
+
+    <div id="fut">
+        <p id="future">Елемент з id = future всередині id = fut (зелений колір)</p>
+    </div>
+
+    <p set="true">Елемент з атрибутом set (літера кодового слова)</p>
+    <p last="code">Елемент з атрибутом last = code (літера кодового слова)</p>
+
+    <hr>
+    <p>Звичайний параграф (не змінюється)</p>
+</body>
+</html>

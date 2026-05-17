@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Завдання 9 - Масиви jQuery ($.map)</title>
+    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+            // Масив з 10 цифр
+            var numbers = [3, 7, 2, 9, 5, 1, 8, 4, 6, 10];
+
+            // Для кожного елемента множимо значення на його порядковий номер (індекс)
+            var multiplied = $.map(numbers, function(value, index) {
+                return value * index;
+            });
+
+            // Парні числа з результату (значення парне)
+            var evenResults = $.grep(multiplied, function(val) {
+                return val % 2 === 0;
+            });
+
+            // Непарні числа з результату
+            var oddResults = $.grep(multiplied, function(val) {
+                return val % 2 !== 0;
+            });
+
+            // Відображення початкового масиву
+            var origHtml = "";
+            $.each(numbers, function(i, v) {
+                origHtml += "<li>Індекс " + i + ": " + v + " × " + i + " = <b>" + (v * i) + "</b></li>";
+            });
+            $("#original").html("<ul>" + origHtml + "</ul>");
+
+            // Повний результат
+            $("#fullResult").html("[ " + multiplied.join(", ") + " ]");
+
+            // Парні результати
+            $("#evenResult").html("[ " + evenResults.join(", ") + " ]");
+
+            // Непарні результати
+            $("#oddResult").html("[ " + oddResults.join(", ") + " ]");
+        });
+    </script>
+    <style>
+        li { padding: 2px 0; }
+        .result-box { padding: 8px 15px; background: #f0f0f0; border-radius: 4px; display: inline-block; font-size: 16px; }
+    </style>
+</head>
+<body>
+    <h2>Завдання 2 - Тема 5: Масив з 10 цифр ($.map)</h2>
+
+    <h3>Початковий масив: [ 3, 7, 2, 9, 5, 1, 8, 4, 6, 10 ]</h3>
+    <p>Кожен елемент множиться на свій порядковий номер (індекс):</p>
+
+    <div id="original"></div>
+
+    <h3>Результуючий масив:</h3>
+    <div class="result-box" id="fullResult"></div>
+
+    <h3>Парні числа:</h3>
+    <div class="result-box" id="evenResult"></div>
+
+    <h3>Непарні числа:</h3>
+    <div class="result-box" id="oddResult"></div>
+</body>
+</html>

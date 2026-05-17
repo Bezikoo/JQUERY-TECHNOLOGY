@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Завдання 6 - Масиви jQuery (порядковий номер)</title>
+    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+            var students = [
+                { name: "Іваненко", age: 20 },
+                { name: "Петренко", age: 22 },
+                { name: "Сидоренко", age: 19 },
+                { name: "Коваленко", age: 23 },
+                { name: "Бондаренко", age: 21 }
+            ];
+
+            // Відображення початкового списку
+            var html = "<table border='1' cellpadding='5'><tr><th>Порядковий номер</th><th>Прізвище</th><th>Вік</th></tr>";
+            $.each(students, function(index, student) {
+                html += "<tr><td>" + index + "</td><td>" + student.name + "</td><td>" + student.age + "</td></tr>";
+            });
+            html += "</table>";
+            $("#studentList").html(html);
+
+            // Пошук порядкового номера по прізвищу
+            $("#searchBtn").click(function() {
+                var searchName = $("#searchInput").val().trim();
+                var foundIndex = -1;
+
+                $.each(students, function(index, student) {
+                    if (student.name === searchName) {
+                        foundIndex = index;
+                        return false; // зупинити цикл
+                    }
+                });
+
+                if (foundIndex !== -1) {
+                    var student = students[foundIndex];
+                    $("#searchResult").html(
+                        "<b>Знайдено!</b><br>" +
+                        "Порядковий номер: <b>" + foundIndex + "</b><br>" +
+                        "Прізвище: " + student.name + "<br>" +
+                        "Вік: " + student.age
+                    );
+                } else {
+                    $("#searchResult").html("<span style='color:red'>Студента не знайдено!</span>");
+                }
+            });
+        });
+    </script>
+    <style>
+        table { border-collapse: collapse; margin: 10px 0; }
+        th { background-color: #4a90d9; color: white; }
+        input[type="text"] { padding: 5px; margin-right: 5px; }
+        button { padding: 5px 15px; cursor: pointer; }
+        #searchResult { margin-top: 10px; padding: 10px; background: #f0f0f0; }
+    </style>
+</head>
+<body>
+    <h2>Завдання 2 - Тема 4: Визначення порядкового номера студента</h2>
+
+    <h3>Список студентів з порядковими номерами:</h3>
+    <div id="studentList"></div>
+
+    <br>
+    <h3>Пошук студента:</h3>
+    <input type="text" id="searchInput" placeholder="Введіть прізвище..."/>
+    <button id="searchBtn">Знайти</button>
+    <div id="searchResult"></div>
+</body>
+</html>

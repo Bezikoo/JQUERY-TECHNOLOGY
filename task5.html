@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Завдання 5 - Масиви jQuery (конвертація і сортування)</title>
+    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+            // Список студентів як масивоподібний об'єкт
+            var studentsObj = {
+                0: { name: "Іваненко", age: 20 },
+                1: { name: "Петренко", age: 22 },
+                2: { name: "Сидоренко", age: 19 },
+                3: { name: "Коваленко", age: 23 },
+                4: { name: "Бондаренко", age: 21 },
+                length: 5
+            };
+
+            // Конвертація масивоподібного об'єкта в масив
+            var studentsArray = $.makeArray(studentsObj);
+
+            // Функція відображення
+            function displayStudents(arr, containerId) {
+                var html = "<table border='1' cellpadding='5'><tr><th>#</th><th>Прізвище</th><th>Вік</th></tr>";
+                $.each(arr, function(i, student) {
+                    html += "<tr><td>" + (i + 1) + "</td><td>" + student.name + "</td><td>" + student.age + "</td></tr>";
+                });
+                html += "</table>";
+                $(containerId).html(html);
+            }
+
+            // Відобразити початковий масив
+            displayStudents(studentsArray, "#original");
+
+            // Сортування по прізвищу
+            $("#sortByName").click(function() {
+                var sorted = studentsArray.slice().sort(function(a, b) {
+                    return a.name.localeCompare(b.name, "uk");
+                });
+                displayStudents(sorted, "#result");
+                $("#sortInfo").text("Відсортовано за прізвищем");
+            });
+
+            // Сортування по віку
+            $("#sortByAge").click(function() {
+                var sorted = studentsArray.slice().sort(function(a, b) {
+                    return a.age - b.age;
+                });
+                displayStudents(sorted, "#result");
+                $("#sortInfo").text("Відсортовано за віком");
+            });
+        });
+    </script>
+    <style>
+        table { border-collapse: collapse; margin: 10px 0; }
+        th { background-color: #4a90d9; color: white; }
+        button { margin: 5px; padding: 8px 15px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h2>Завдання 1 - Тема 4: Конвертація масивоподібних об'єктів і сортування</h2>
+
+    <h3>Початковий список студентів:</h3>
+    <div id="original"></div>
+
+    <br>
+    <button id="sortByName">Сортувати за Прізвищем</button>
+    <button id="sortByAge">Сортувати за Віком</button>
+
+    <h3>Результат: <span id="sortInfo"></span></h3>
+    <div id="result"></div>
+</body>
+</html>

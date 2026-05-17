@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Завдання 7 - Масиви jQuery (фільтрація)</title>
+    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+            var students = [
+                { num: 1, name: "Іваненко", age: 20 },
+                { num: 2, name: "Петренко", age: 22 },
+                { num: 3, name: "Сидоренко", age: 19 },
+                { num: 4, name: "Коваленко", age: 23 },
+                { num: 5, name: "Бондаренко", age: 21 },
+                { num: 6, name: "Кравченко", age: 21 },
+                { num: 7, name: "Шевченко", age: 18 },
+                { num: 8, name: "Мельниченко", age: 25 }
+            ];
+
+            function renderTable(arr, containerId, title) {
+                if (arr.length === 0) {
+                    $(containerId).html("<p style='color:gray'>Немає результатів</p>");
+                    return;
+                }
+                var html = "<b>" + title + "</b><table border='1' cellpadding='5'><tr><th>№</th><th>Прізвище</th><th>Вік</th></tr>";
+                $.each(arr, function(i, s) {
+                    html += "<tr><td>" + s.num + "</td><td>" + s.name + "</td><td>" + s.age + "</td></tr>";
+                });
+                html += "</table>";
+                $(containerId).html(html);
+            }
+
+            // Початковий список
+            renderTable(students, "#original", "Початковий список:");
+
+            // 1. Парні номери по списку
+            var evenStudents = $.grep(students, function(s) {
+                return s.num % 2 === 0;
+            });
+            renderTable(evenStudents, "#evenList", "Парні номери:");
+
+            // 2. Непарні номери по списку
+            var oddStudents = $.grep(students, function(s) {
+                return s.num % 2 !== 0;
+            });
+            renderTable(oddStudents, "#oddList", "Непарні номери:");
+
+            // 3. Вік більше 21
+            var olderThan21 = $.grep(students, function(s) { return s.age > 21; });
+            renderTable(olderThan21, "#ageMore21", "Вік більше 21:");
+
+            // 4. Вік менше 21
+            var youngerThan21 = $.grep(students, function(s) { return s.age < 21; });
+            renderTable(youngerThan21, "#ageLess21", "Вік менше 21:");
+
+            // 5. Вік дорівнює 21
+            var age21 = $.grep(students, function(s) { return s.age === 21; });
+            renderTable(age21, "#ageEqual21", "Вік = 21:");
+
+            // 6. Кількість символів у прізвищі більше 7
+            var longNames = $.grep(students, function(s) { return s.name.length > 7; });
+            renderTable(longNames, "#longName", "Прізвище більше 7 символів:");
+        });
+    </script>
+    <style>
+        table { border-collapse: collapse; margin: 5px 0 15px 0; }
+        th { background-color: #4a90d9; color: white; }
+        .col { display: inline-block; vertical-align: top; margin-right: 20px; }
+    </style>
+</head>
+<body>
+    <h2>Завдання 3 - Тема 4: Фільтрація масиву ($.grep)</h2>
+
+    <div id="original"></div>
+    <hr>
+    <div class="col"><div id="evenList"></div></div>
+    <div class="col"><div id="oddList"></div></div>
+    <br>
+    <div class="col"><div id="ageMore21"></div></div>
+    <div class="col"><div id="ageLess21"></div></div>
+    <div class="col"><div id="ageEqual21"></div></div>
+    <br>
+    <div id="longName"></div>
+</body>
+</html>

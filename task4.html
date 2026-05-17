@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Завдання 4 - Фільтри jQuery</title>
+    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+            // 1. Всі <span> - червоний текст, жовтий фон
+            $("span").css({ "color": "red", "background-color": "yellow" });
+
+            // 2. <span id="first"> - розмір 18px, підкреслений
+            $("span#first").css({ "font-size": "18px", "text-decoration": "underline" });
+
+            // 3. <span id="second"> - розмір 16px, напівжирний
+            $("span#second").css({ "font-size": "16px", "font-weight": "bold" });
+
+            // 4. <span id="city"> - розмір 20px, курсив
+            $("span#city").css({ "font-size": "20px", "font-style": "italic" });
+
+            // 5. В першому списку id="list" виділити парні, перший і останній - жирним
+            $("#list li:even").css("background-color", "#cce5ff");
+            $("#list li:first, #list li:last").css("font-weight", "bold");
+
+            // 6. В другому списку id="two" виділити непарні, перший і останній - жирним
+            $("#two li:odd").css("background-color", "#d4edda");
+            $("#two li:first, #two li:last").css("font-weight", "bold");
+        });
+    </script>
+    <style>
+        ul { margin: 10px 0; padding-left: 20px; }
+        li { padding: 3px 5px; }
+    </style>
+</head>
+<body>
+    <h2>Завдання - Тема 3: Фільтри jQuery</h2>
+
+    <p>Ім'я: <span id="first">Іван</span></p>
+    <p>Прізвище: <span id="second">Петренко</span></p>
+    <p>Місто: <span id="city">Черкаси</span></p>
+    <p>Вік: <span>21</span></p>
+
+    <h3>Список 1 (id="list") - виділити парні записи:</h3>
+    <ul id="list">
+        <li>Запис 1</li>
+        <li>Запис 2</li>
+        <li>Запис 3</li>
+        <li>Запис 4</li>
+        <li>Запис 5</li>
+        <li>Запис 6</li>
+    </ul>
+
+    <h3>Список 2 (id="two") - виділити непарні записи:</h3>
+    <ul id="two">
+        <li>Запис A</li>
+        <li>Запис B</li>
+        <li>Запис C</li>
+        <li>Запис D</li>
+        <li>Запис E</li>
+        <li>Запис F</li>
+    </ul>
+</body>
+</html>

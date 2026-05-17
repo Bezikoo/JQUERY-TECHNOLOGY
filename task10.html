@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Завдання 10 - Масиви jQuery ($.extend)</title>
+    <script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function() {
+            // Два об'єкти з однаковими ключами, різними значеннями
+            var obj1 = {
+                apples: 5,
+                oranges: 3,
+                mango: 7,
+                bananas: 2,
+                grapes: 10,
+                peaches: 4,
+                cherries: 8
+            };
+
+            var obj2 = {
+                apples: 12,
+                oranges: 9,
+                mango: 1,
+                bananas: 6,
+                grapes: 15,
+                peaches: 11,
+                cherries: 3
+            };
+
+            function renderObject(obj, containerId) {
+                var html = "<table border='1' cellpadding='5'><tr><th>Ключ</th><th>Значення</th></tr>";
+                $.each(obj, function(key, value) {
+                    html += "<tr><td>" + key + "</td><td>" + value + "</td></tr>";
+                });
+                html += "</table>";
+                $(containerId).html(html);
+            }
+
+            // Відображення початкових об'єктів
+            renderObject(obj1, "#obj1Display");
+            renderObject(obj2, "#obj2Display");
+
+            // Об'єднання об'єктів (рекурсивно, значення obj2 перезаписують obj1)
+            var merged = $.extend(true, {}, obj1, obj2);
+            renderObject(merged, "#mergedDisplay");
+
+            // Показати порівняння
+            var compareHtml = "<table border='1' cellpadding='5'><tr><th>Ключ</th><th>Об'єкт 1</th><th>Об'єкт 2</th><th>Результат</th></tr>";
+            $.each(obj1, function(key) {
+                compareHtml += "<tr><td>" + key + "</td><td>" + obj1[key] + "</td><td>" + obj2[key] + "</td><td><b>" + merged[key] + "</b></td></tr>";
+            });
+            compareHtml += "</table>";
+            $("#compareDisplay").html(compareHtml);
+        });
+    </script>
+    <style>
+        table { border-collapse: collapse; margin: 5px 0; }
+        th { background-color: #4a90d9; color: white; }
+        .col { display: inline-block; vertical-align: top; margin-right: 30px; }
+    </style>
+</head>
+<body>
+    <h2>Завдання 3 - Тема 5: Об'єднання об'єктів ($.extend)</h2>
+
+    <div class="col">
+        <h3>Об'єкт 1:</h3>
+        <div id="obj1Display"></div>
+    </div>
+    <div class="col">
+        <h3>Об'єкт 2:</h3>
+        <div id="obj2Display"></div>
+    </div>
+    <div class="col">
+        <h3>Результат ($.extend):</h3>
+        <div id="mergedDisplay"></div>
+    </div>
+
+    <br>
+    <h3>Порівняння значень:</h3>
+    <div id="compareDisplay"></div>
+    <p><i>Після $.extend(true, {}, obj1, obj2) — значення obj2 замінюють obj1</i></p>
+</body>
+</html>
